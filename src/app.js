@@ -1,12 +1,8 @@
-import { alert, success, error } from "@pnotify/core";
+import { alert, success, error, info } from "@pnotify/core";
 
 import "@pnotify/core/dist/PNotify.css";
 
 import "@pnotify/core/dist/BrightTheme.css";
-
-success({
-  text: "Підключено!",
-});
 
 import debounce from "debounce";
 
@@ -14,17 +10,7 @@ const formRef = document.querySelector(".form");
 const inputRef = document.querySelector(".input");
 const htmlRef = document.querySelector(".Ourcountry");
 
-// formRef.addEventListener("input", (e) => {
 
-//     const search = e.target.value;
-// console.log(search);
-// })
-
-// const response = await fetch(
-//           `https://restcountries.com/v2/name/${search}`
-//         );
-
-///uploadImage(res.hits)
 
 let sourche = "";
 
@@ -40,6 +26,15 @@ inputRef.addEventListener(
 );
 
 function countryInfo(arr) {
+
+  if (arr.length > 10) {
+    info({
+      text: "Будь ласка, введіть більш докладний запит"
+    });
+    return;
+  }
+
+
   if (arr.length == 1) {
     const items = arr
       .map((country) => {
